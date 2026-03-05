@@ -528,9 +528,8 @@
   <xacro:transmission_block tran_name="tran8" joint_name="joint8" motor_name="motor8"/>
 <!-- gazebo -->
   <gazebo>
-    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
         <robotNamespace>/piper</robotNamespace>
-        <parameters> $(find piper_gazebo)/config/ros2_controllers.yaml </parameters>
         <legacyModeNS>true</legacyModeNS>
     </plugin>
   </gazebo>

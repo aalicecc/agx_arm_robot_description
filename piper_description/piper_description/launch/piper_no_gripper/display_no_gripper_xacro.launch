@@ -1,0 +1,13 @@
+<launch>
+  <arg name="gui" default="true" doc="Flag to enable joint_state_publisher_gui" />
+  <arg name="model" default="$(find piper_description)/urdf/piper_no_gripper_description.xacro" doc="Absolute path to robot xacro file" />
+  <arg name="rvizconfig" default="$(find piper_description)/rviz/piper_no_gripper.rviz" doc="Absolute path to rviz config file" />
+
+  <param name="robot_description" command="$(find xacro)/xacro $(arg model)" />
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" unless="$(arg gui)" />
+  <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" if="$(arg gui)" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  <node name="rviz" pkg="rviz" type="rviz" output="screen" args="-d $(arg rvizconfig)" />
+</launch>
+
